@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<robot name="my_arm" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="controllers" default="controllers.yaml"/>   <!-- 컨트롤러 설정 파일 (절대 경로로 받는다) -->
+  <xacro:include filename="my_arm.urdf.xacro"/>
+
+  <!-- ===== ros2_control: 어떤 관절을 무엇으로 움직이고 무엇을 읽을지 ===== -->
+  <xacro:macro name="ctrl_joint" params="name init">
+    <joint name="${name}">
+      <command_interface name="position"/>                       <!-- 목표 각도(위치)를 명령한다 -->
+      <state_interface name="position"><param name="initial_value">${init}</param></state_interface>
+      <state_interface name="velocity"/>                        <!-- 지금 각도와 속도를 읽는다 -->
+    </joint>
+  </xacro:macro>
+
+  <ros2_control name="GazeboSimSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>         <!-- 실물이면 모터 드라이버 플러그인이 들어간다 -->
+    </hardware>
+    <xacro:ctrl_joint name="joint1" init="0.0"/>
+    <xacro:ctrl_joint name="joint2" init="0.0"/>
+    <xacro:ctrl_joint name="joint3" init="0.0"/>
+    <xacro:ctrl_joint name="joint4" init="0.0"/>
+    <xacro:ctrl_joint name="finger_left_joint" init="0.0"/>
+    <xacro:ctrl_joint name="finger_right_joint" init="0.0"/>
+  </ros2_control>
+
+  <!-- Gazebo가 ros2_control을 돌리게 하는 플러그인 -->
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(arg controllers)</parameters>
+    </plugin>
+  </gazebo>
+
+  <!-- 손가락 마찰을 크게: 물체를 잡았을 때 미끄러지지 않게 -->
+  <gazebo reference="finger_left"><mu1>2.0</mu1><mu2>2.0</mu2></gazebo>
+  <gazebo reference="finger_right"><mu1>2.0</mu1><mu2>2.0</mu2></gazebo>
+
+</robot>

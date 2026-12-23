@@ -1,0 +1,30 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100                     # 1초에 100번 제어
+    use_sim_time: true
+
+    joint_state_broadcaster:             # 관절 각도를 /joint_states로 내보낸다
+      type: joint_state_broadcaster/JointStateBroadcaster
+    arm_controller:                      # 팔 4축: 궤적(시간별 목표 각도)을 따라간다
+      type: joint_trajectory_controller/JointTrajectoryController
+    gripper_controller:                  # 집게 2축
+      type: joint_trajectory_controller/JointTrajectoryController
+
+arm_controller:
+  ros__parameters:
+    joints: [joint1, joint2, joint3, joint4]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    constraints:                         # "도착했다"고 말하는 기준
+      goal_time: 1.0                     # 정한 시간이 지나고 1초 안에 도착 못 하면 실패
+      stopped_velocity_tolerance: 0.01   # 거의 멈춰야 도착으로 본다 (rad/s)
+      joint1: {goal: 0.01}               # 목표와 0.01rad(약 0.6도) 안이면 도착
+      joint2: {goal: 0.01}
+      joint3: {goal: 0.01}
+      joint4: {goal: 0.01}
+
+gripper_controller:
+  ros__parameters:
+    joints: [finger_left_joint, finger_right_joint]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]

@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="arm_world">
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <direction>-0.3 0.4 -0.9</direction>
+    </light>
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>5 5</size></plane></geometry></collision>
+        <visual name="v"><geometry><plane><normal>0 0 1</normal><size>5 5</size></plane></geometry>
+          <material><ambient>0.85 0.85 0.85 1</ambient><diffuse>0.85 0.85 0.85 1</diffuse></material></visual>
+      </link>
+    </model>
+    <!-- 작업대 위 표시 (바닥에 그린 네모, 부딪힘 없음) -->
+    <model name="tray">
+      <static>true</static>
+      <pose>0.20 0 0.0005 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.24 0.30 0.001</size></box></geometry>
+          <material><ambient>0.6 0.7 0.8 1</ambient><diffuse>0.6 0.7 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+    <!-- red_cube -->
+    <model name="red_cube">
+      <pose>0.17 0.06 0.015 0 0 0.3</pose>
+      <link name="link">
+        <inertial><mass>0.02</mass><inertia><ixx>3e-6</ixx><iyy>3e-6</iyy><izz>3e-6</izz></inertia></inertial>
+        <collision name="c"><geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <surface><friction><ode><mu>2.0</mu><mu2>2.0</mu2></ode></friction></surface></collision>
+        <visual name="v"><geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <material><ambient>0.85 0.1 0.1 1</ambient><diffuse>0.85 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <!-- blue_cube -->
+    <model name="blue_cube">
+      <pose>0.21 -0.08 0.015 0 0 -0.3</pose>
+      <link name="link">
+        <inertial><mass>0.02</mass><inertia><ixx>3e-6</ixx><iyy>3e-6</iyy><izz>3e-6</izz></inertia></inertial>
+        <collision name="c"><geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <surface><friction><ode><mu>2.0</mu><mu2>2.0</mu2></ode></friction></surface></collision>
+        <visual name="v"><geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <material><ambient>0.1 0.25 0.85 1</ambient><diffuse>0.1 0.25 0.85 1</diffuse></material></visual>
+      </link>
+    </model>
+    <!-- red_bin: 놓을 자리 표시 -->
+    <model name="red_bin">
+      <static>true</static>
+      <pose>0.05 0.2 0.0006 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.05 0.05 0.001</size></box></geometry>
+          <material><ambient>0.95 0.75 0.75 1</ambient><diffuse>0.95 0.75 0.75 1</diffuse></material></visual>
+      </link>
+    </model>
+    <!-- blue_bin: 놓을 자리 표시 -->
+    <model name="blue_bin">
+      <static>true</static>
+      <pose>0.05 -0.2 0.0006 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.05 0.05 0.001</size></box></geometry>
+          <material><ambient>0.75 0.8 0.95 1</ambient><diffuse>0.75 0.8 0.95 1</diffuse></material></visual>
+      </link>
+    </model>
+    <!-- 작업대를 위에서 내려다보는 카메라 (11장) -->
+    <model name="table_cam">
+      <static>true</static>
+      <pose>0.20 0 0.60 0 1.5708 0</pose>
+      <link name="link">
+        <sensor name="table_cam" type="camera">
+          <topic>table_cam/image</topic>
+          <update_rate>10</update_rate>
+          <always_on>true</always_on>
+          <camera>
+            <horizontal_fov>0.9</horizontal_fov>
+            <image><width>640</width><height>480</height></image>
+            <clip><near>0.05</near><far>3</far></clip>
+          </camera>
+        </sensor>
+      </link>
+    </model>
+  </world>
+</sdf>

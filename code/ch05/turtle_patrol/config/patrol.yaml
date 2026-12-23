@@ -1,0 +1,10 @@
+# 노드 이름별로 파라미터를 적는다. /**는 "모든 이름공간의"라는 뜻
+/**/go_to_server:
+  ros__parameters:
+    max_speed: 2.5
+    tolerance: 0.1
+
+/**/patrol_client:
+  ros__parameters:
+    waypoints: [2.0, 2.0, 9.0, 2.0, 9.0, 9.0, 2.0, 9.0]
+    loops: 2
